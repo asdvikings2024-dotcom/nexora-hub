@@ -401,7 +401,7 @@ main{padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(112px + env(saf
   <aside class="side" aria-label="Navigazione">
     <div class="logo"><span class="mark">N</span>Nexora Hub</div>
     <nav class="nav" id="nav"></nav>
-    <div class="saved"><div id="saved"><b>Caricamento…</b></div><div id="lockw"></div><button class="lockbtn" data-a="signOut" style="background:none;padding-left:0">Esci</button></div>
+    <div class="saved"><div id="saved"><b>Caricamento…</b></div><div id="lockw"></div><button class="lockbtn" data-a="appUpdate" style="background:none;padding-left:0">Aggiorna l'app</button><button class="lockbtn" data-a="signOut" style="background:none;padding-left:0">Esci</button></div>
   </aside>
   <main>
     <div class="top">
@@ -443,6 +443,7 @@ const dayLabel=k=>{const t=tk();if(k===t)return'Oggi';if(k===addDays(t,1))return
 const STAGES=[['nuova','Nuova'],['proposta','Proposta inviata'],['trattativa','In trattativa'],['vinta','Vinta'],['persa','Persa']];
 const OPEN=['nuova','proposta','trattativa'];
 const ICON={
+aggiorna:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
 profilo:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
 altro:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
 esci:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>',
@@ -847,13 +848,13 @@ function vAltro(){const pn=pendingN();const t=(go,ic,l,d,x)=>`<button class="mti
  ${OWNER?t('data-go="admin"','admin','Accessi','Approva o revoca gli utenti',pn?` <i class="mbad">${pn}</i>`:''):''}
  ${t('data-go="trattative"','trattative','Pipeline','Le trattative in corso')}${t('data-go="ordini"','ordini','Ordini','Mandanti e provvigioni')}
  ${t('data-go="report"','report','Report','Fatturato e risultati')}${t('data-go="impostazioni"','impostazioni','Impostazioni','Categorie, backup, PIN, meteo')}
- ${t('data-a="signOut"','esci','Esci','Chiudi la sessione')}</div>`}
+ ${t('data-a="appUpdate"','aggiorna','Aggiorna l\'app','Carica l\'ultima versione · v'+BUILD)}${t('data-a="signOut"','esci','Esci','Chiudi la sessione')}</div>`}
 function vProfilo(){const nm=ME.name||'',em=ME.email||'',ini=(nm||em||'?').split(/[\s@.]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');const pn=pendingN();
  return`<header class="vh"><div><h1>Profilo</h1><p class="sub">Il tuo account Nexora Hub</p></div></header>
  <section class="card pcard"><div class="pav">${esc(ini)}</div><div><h2 style="margin:0">${esc(nm||'Senza nome')}</h2><p class="note" style="margin:2px 0 0">${esc(em)}</p><span class="pill">${OWNER?'Amministratore':'Utente'}</span></div></section>
  <div class="sgrid">
  ${OWNER?`<section class="card"><h2>Pannello amministratore</h2><p class="note">${pn?`<b style="color:var(--late)">${pn===1?'1 richiesta':pn+' richieste'} in attesa.</b> `:'Nessuna richiesta in attesa. '}Qui approvi chi si registra e revochi l'accesso.</p><div class="row"><button class="btn pri" data-go="admin">Apri Accessi</button></div></section>`:''}
- <section class="card"><h2>Account</h2><p class="note">Entri con questa email e la tua password, da qualsiasi dispositivo.</p><div class="row"><button class="btn" data-a="pwChange">Cambia password</button><button class="btn" data-a="nameChange">Cambia nome</button><button class="btn dan" data-a="signOut">Esci</button></div></section>
+ <section class="card"><h2>Account</h2><p class="note">Entri con questa email e la tua password, da qualsiasi dispositivo.</p><div class="row"><button class="btn" data-a="pwChange">Cambia password</button><button class="btn" data-a="nameChange">Cambia nome</button><button class="btn" data-a="appUpdate">Aggiorna l'app</button><button class="btn dan" data-a="signOut">Esci</button></div></section>
  <section class="card"><h2>Dati di fatturazione</h2><p class="note">${profOk()?esc((P().denominazione||[P().nome,P().cognome].join(' '))+' · P.IVA '+P().piva):'Non hai ancora inserito i tuoi dati: servono per fatture e preventivi.'}</p><div class="row"><button class="btn" data-a="profilo">${profOk()?'Modifica i miei dati':'Inserisci i miei dati'}</button></div></section>
  <section class="card"><h2>I tuoi dati sono al sicuro</h2><p class="note">Sono salvati nel tuo account, solo tu li vedi e gli aggiornamenti dell'app non li toccano. Backup in Impostazioni.</p></section>
  </div>`}
@@ -1411,8 +1412,9 @@ async function webStart(){if(!sb){document.body.innerHTML='<p style="padding:40p
 
 
 /* ---------- aggiornamenti ---------- */
-const BUILD='2026-12-02c';
+const BUILD='2026-12-02d';
 try{if(/^\?u=\d+$/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+function appUpdate(){toast('Carico l\'ultima versione…');try{caches&&caches.keys().then(k=>k.forEach(x=>caches.delete(x)))}catch(e){}setTimeout(()=>location.replace(location.pathname+'?u='+Date.now()+location.hash),400)}
 function checkUpdate(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!document.getElementById('upd')){const d=document.createElement('div');d.id='upd';d.innerHTML='<span>Nuova versione di Nexora</span><button type="button">Aggiorna</button>';d.querySelector('button').onclick=()=>location.replace(location.pathname+'?u='+Date.now()+location.hash);document.body.appendChild(d)}}).catch(()=>{})}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 /* ---------- render ---------- */
@@ -1454,7 +1456,7 @@ document.addEventListener('click',e=>{
  wxCity:()=>formCity(),wxAllow:()=>{MCP.callTool(WXS,'widgets-current-claude',{queryParams:{locationKey:PREFS.meteo.key,unit:'metric',lang:'it'}}).then(()=>{WXERR=null;watchWx()}).catch(e=>{WXERR=e&&e.code;wxRefresh()})},
  wxFind:()=>{const qq=$('#wq').value.trim();if(!qq)return;$('#wres').innerHTML='<p class="note">Cerco…</p>';searchCity(qq).then(r=>{$('#wres').innerHTML=r.length?r.map(x=>`<button type="button" class="crow" style="grid-template-columns:1fr" data-a="wxPick" data-k="${esc(x.locationKey)}" data-v="${esc(qq)}"><span><b>${esc(qq)}</b><small>${esc(x.name||'')}</small></span></button>`).join(''):'<p class="note">Nessun risultato: prova con il nome della città o il CAP.</p>'}).catch(e=>{$('#wres').innerHTML=`<p class="note">${e&&e.code==='server_not_connected'?'Collega AccuWeather in claude.ai: Impostazioni → Connettori.':e&&e.code==='not_in_manifest'?'Il meteo non è stato autorizzato per questa app.':'Ricerca non riuscita, riprova.'}</p>`})},
  wxPick:()=>{PREFS.meteo={key:b.dataset.k,nome:b.dataset.v.replace(/^./,c=>c.toUpperCase())};savePrefs();WX=null;watchWx();$('#dlg').close();toast('Meteo impostato su '+PREFS.meteo.nome);render()},
- signOut:()=>signOut(),pwChange:()=>formPw(),nameChange:()=>formName(),authMode:()=>{authMode=b.dataset.v;authMsg='';paintAuth()},attOpen:()=>openAtt(b.dataset.v),
+ signOut:()=>signOut(),appUpdate:()=>appUpdate(),pwChange:()=>formPw(),nameChange:()=>formName(),authMode:()=>{authMode=b.dataset.v;authMsg='';paintAuth()},attOpen:()=>openAtt(b.dataset.v),
  noop:()=>{},reqAccess:()=>reqAccess(),recheck:()=>leaveGate(),
  approve:()=>decide(id,true),reject:()=>decide(id,false,'rifiutato'),
  revoke:()=>confirmDlg('Revocare l\'accesso?','La persona non potrà più aprire l\'app. I suoi dati restano privati e potrai riapprovarla in seguito.','Revoca',()=>{decide(id,false,'revocato')}),profilo:()=>formProfilo(),newInv:()=>formInv(null,{clientId:b.dataset.cid}),viewInv:()=>viewInv(id),invEmit:()=>emitInv(id),
