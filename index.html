@@ -795,6 +795,13 @@ function vReport(){
  <div class="cols" style="grid-template-columns:repeat(8,minmax(0,1fr));height:170px">${weeks.map(w=>`<div title="Settimana del ${esc(w.l)}: ${w.v}">${w.v?`<em>${w.v}</em>`:''}<i class="${w.v?'':'z'}" style="height:${w.v/wx*100}%"></i><small>${esc(w.l)}</small></div>`).join('')}</div></section></div></div>`}
 function vImpostazioni(){
  return`<header class="vh"><div><h1>Impostazioni</h1><p class="sub">Categorie, importazione e dati</p></div></header>
+ <section class="card safe" style="margin-bottom:16px;border-left:4px solid #1f9d55"><h2>I tuoi dati sono al sicuro</h2>
+ <ul class="note" style="margin:8px 0 0;padding-left:18px;line-height:1.6">
+ <li><b>Sono salvati online nel tuo account</b>, non nel telefono o nel computer: entri da qualsiasi dispositivo con la tua email e password e ritrovi tutto.</li>
+ <li><b>Gli aggiornamenti dell'app non li toccano.</b> Cambiano solo aspetto e funzioni; clienti, attività, fatture, preventivi e allegati restano dove sono.</li>
+ <li><b>Solo tu li vedi.</b> Ogni account ha i suoi dati, separati da quelli degli altri utenti.</li>
+ <li><b>Per stare ancora più tranquillo</b> scarica ogni tanto il backup completo qui sotto, in «Esporta e backup».</li>
+ <li>Se vedi la striscia gialla dei <b>dati di esempio</b>, lì non si salva nulla: premi «Inizia con i miei dati» prima di inserire informazioni vere.</li></ul></section>
  <div class="sgrid"><section class="card"><h2>Categorie</h2><p class="note">Usale per filtrare la rubrica.</p><div class="chips" style="margin-top:12px">${S.tags.map(t=>`<span class="chip">${esc(t)} <button data-a="delTag" data-v="${esc(t)}" aria-label="Elimina ${esc(t)}">×</button></span>`).join('')||'<span class="note">Nessuna categoria.</span>'}</div>
  <form class="row" id="tagf"><input class="inp" name="t" placeholder="Nuova categoria" aria-label="Nuova categoria"><button class="btn">Aggiungi</button></form></section>
  <section class="card"><h2>Importa clienti</h2><p class="note">File CSV o esportato da Excel, con intestazioni come <code>nome</code>, <code>cognome</code>, <code>azienda</code>, <code>telefono</code>, <code>email</code>, <code>pec</code>, <code>indirizzo</code>, <code>citta</code>, <code>partita_iva</code>, <code>codice_fiscale</code>, <code>note</code>, <code>categorie</code> (separate da |). Basta la colonna <code>nome</code>.</p>
@@ -1341,7 +1348,7 @@ function render(){const r=route();
  $('#nav').innerHTML=VIEWS.filter(v=>v[0]!=='admin'||OWNER).map(([k,l])=>`<button data-go="${k}"${k===r?' aria-current="page"':''}>${svg(k)}${l}${badge[k]||''}</button>`).join('');
  $('#tabbar').innerHTML=VIEWS.filter(v=>v[0]!=='report'&&v[0]!=='admin').map(([k,l])=>`<button data-go="${k}"${k===r?' aria-current="page"':''}>${svg(k)}${SHORT[k]||l}${k==='agenda'&&late?`<i>${late}</i>`:''}</button>`).join('');
  $('#banner').innerHTML=mode==='err'?'<div class="banner err"><p><b>Non riesco a raggiungere i tuoi dati salvati.</b> Stai vedendo dati di esempio; ricarica la pagina tra poco.</p></div>'
-  :demo&&mode!=='loading'?'<div class="banner"><p><b>Stai guardando dati di esempio.</b> Provali pure: le modifiche non vengono salvate finché non scegli.</p><button class="btn sm pri" data-a="fresh">Inizia con i miei dati</button><button class="btn sm" data-a="keep">Tieni l\'esempio</button></div>':'';
+  :demo&&mode!=='loading'?'<div class="banner"><p><b>Stai guardando dati di esempio.</b> Provali pure: le modifiche non vengono salvate finché non scegli. Con «Inizia con i miei dati» tutto viene salvato nel tuo account e resta anche quando l\'app si aggiorna.</p><button class="btn sm pri" data-a="fresh">Inizia con i miei dati</button><button class="btn sm" data-a="keep">Tieni l\'esempio</button></div>':'';
  if(mode==='loading'||mode==='gate')return;
  $('#view').innerHTML=({oggi:vOggi,clienti:vClienti,agenda:vAgenda,trattative:vTrattative,ordini:vOrdini,fatture:vFatture,report:vReport,admin:vAdmin,impostazioni:vImpostazioni})[r]();
  setSaved();if(deskIn)deskTick();$('#lockw').innerHTML=PIN?'<button class="lockbtn" data-a="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Blocca</button>':''}
