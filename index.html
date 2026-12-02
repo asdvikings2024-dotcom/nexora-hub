@@ -2,8 +2,15 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nexora Hub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nexora">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Nexora Hub: clienti, agenda, trattative, ordini, provvigioni e fatture elettroniche.">
 <meta name="theme-color" content="#0067c5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,7 +212,7 @@ body.ai-on #aibtn{display:none}
 .aif textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px "DM Sans",sans-serif;background:#fff;color:var(--ink)}
 .aif .btn{align-self:flex-end}
 .aifoot{margin:0;padding:0 16px 12px;font-size:12px;color:var(--mut)}
-@media(max-width:760px){#aibtn{bottom:78px;right:14px;padding:11px}#aibtn span{display:none}#ai{width:100vw}}
+@media(max-width:760px){#aibtn{bottom:96px;right:14px;padding:11px}#aibtn span{display:none}#ai{width:100vw}}
 .scene .bl{animation:float 26s ease-in-out infinite alternate}
 @keyframes float{from{transform:translate(0,0)}to{transform:translate(-50px,18px)}}
 .htemp{position:absolute;right:30px;top:14px;z-index:1;text-align:right;color:#fff;text-shadow:0 2px 20px #0003}
@@ -327,7 +334,7 @@ tr.clk{cursor:pointer}tr.clk:hover td{background:var(--soft)}
 @media(max-width:760px){
 .app{grid-template-columns:minmax(0,1fr)}
 .side{display:none}
-main{padding:14px 16px 96px}
+main{padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(112px + env(safe-area-inset-bottom,0px))}
 .mlogo{display:grid}
 .top .btn.pri{display:none}
 .split{grid-template-columns:minmax(0,1fr)}
@@ -339,11 +346,11 @@ main{padding:14px 16px 96px}
 .act{grid-template-columns:auto 3.6em minmax(0,1fr)}
 .act .aa{grid-column:2/-1}
 .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#f9f9f9e6;backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:30;justify-content:space-around}
-.tabbar button{flex:1;border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:7px 0 5px;min-height:56px;cursor:pointer;position:relative}
+.tabbar button{flex:1;border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13.5px;font-weight:700;padding:10px 0 6px;min-height:70px;cursor:pointer;position:relative}
 .tabbar button[aria-current=page]{color:var(--blue)}
-.tabbar svg{width:27px;height:27px}
+.tabbar svg{width:31px;height:31px}
 .tabbar i{position:absolute;top:2px;left:calc(50% + 8px);background:var(--late);color:#fff;font-style:normal;font-size:10px;border-radius:10px;padding:0 5px}
-#toast{bottom:92px}
+#toast{bottom:108px}
 }
 @media(max-width:600px){.tbl.stack thead{display:none}.tbl.stack tr{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid var(--line)}.tbl.stack td{border:0;padding:3px 4px;text-align:left}.tbl.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}.irow{grid-template-columns:minmax(0,1fr) 4em 6em 2em}.only-m{display:inline-flex}.cols em{display:none}.cols small{font-size:11px}.tbl{font-size:13px}.tbl th,.tbl td{padding:7px 4px}}
 @media(max-width:480px){.hero{padding:20px 18px;border-radius:18px}.ht{padding:10px}.ht i{width:32px;height:32px}.ht b{font-size:20px}.qadd,.f2,.f3{grid-template-columns:1fr}.kpi{padding:12px}}
@@ -356,6 +363,34 @@ main{padding:14px 16px 96px}
 .pav{width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,#1a7cf0,#0b4fb3);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;flex:none}
 .pill{display:inline-block;margin-top:6px;background:#e8f0fc;color:var(--blue);font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
 .banner.adm{background:#fdecea;border-color:#f3b8b0}
+/* LED: luci leggere e in movimento */
+@property --la{syntax:'<angle>';initial-value:0deg;inherits:false}
+.hero>.leds{position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit}
+.hero>.hh,.hero>.hk,.hero>.htemp{position:relative;z-index:1}
+.leds .orb{position:absolute;border-radius:50%;filter:blur(28px);opacity:.55;mix-blend-mode:screen;will-change:transform}
+.leds .o1{width:220px;height:220px;left:-60px;top:-40px;background:radial-gradient(circle,#7fd3ff,transparent 70%);animation:ledDrift1 16s ease-in-out infinite alternate}
+.leds .o2{width:260px;height:260px;right:-80px;top:10%;background:radial-gradient(circle,#ff9ad0,transparent 70%);animation:ledDrift2 21s ease-in-out infinite alternate}
+.leds .o3{width:180px;height:180px;left:40%;bottom:-70px;background:radial-gradient(circle,#9b8cff,transparent 70%);animation:ledDrift3 18s ease-in-out infinite alternate}
+@keyframes ledDrift1{to{transform:translate(160px,90px) scale(1.15)}}
+@keyframes ledDrift2{to{transform:translate(-180px,70px) scale(.9)}}
+@keyframes ledDrift3{to{transform:translate(-140px,-60px) scale(1.2)}}
+.leds .ring{position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--la),transparent 0 64%,#7fd3ff00 66%,#bfe9ff 76%,#fff 79%,#ffb3d9 83%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ledSpin 10s linear infinite;opacity:.9}
+@keyframes ledSpin{to{--la:360deg}}
+.ht{position:relative}
+.ht .led{position:absolute;top:10px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 0 var(--lc),0 0 8px var(--lc);animation:ledPulse 2.2s ease-out infinite}
+.led.red{--lc:#ff4d4f}.led.amb{--lc:#ffa726}.led.cor{--lc:#ff7a50}.led.grn{--lc:#2ecc71;animation-name:ledBreath;animation-duration:3.6s}
+@keyframes ledPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lc) 70%,transparent),0 0 8px var(--lc)}70%{box-shadow:0 0 0 9px transparent,0 0 8px var(--lc)}100%{box-shadow:0 0 0 0 transparent,0 0 8px var(--lc)}}
+@keyframes ledBreath{50%{opacity:.35;box-shadow:0 0 2px var(--lc)}}
+#saved b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ecc71;margin-right:7px;vertical-align:1px;box-shadow:0 0 6px #2ecc71;animation:ledBreath 3.6s ease-in-out infinite;--lc:#2ecc71}
+.tabbar button[aria-current=page]::before{content:"";position:absolute;top:0;left:50%;width:30px;height:3px;margin-left:-15px;border-radius:0 0 4px 4px;background:var(--blue);box-shadow:0 0 10px #2f8cff,0 2px 14px #2f8cffaa;animation:ledBreath 3s ease-in-out infinite;--lc:#2f8cff}
+.tabbar button[aria-current=page] svg{filter:drop-shadow(0 0 6px #2f8cff66)}
+.nav button[aria-current=page]{position:relative;overflow:hidden}
+.nav button[aria-current=page]::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-100%);animation:ledSweep 6s ease-in-out infinite}
+@keyframes ledSweep{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;background:#0f1f3d;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 10px 30px #0f1f3d55}
+#upd button{border:0;border-radius:999px;background:#2f8cff;color:#fff;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer}
+@media(max-width:760px){#upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.leds .orb,.leds .ring,.ht .led,#saved b::before,.tabbar button[aria-current=page]::before,.nav button[aria-current=page]::after{animation:none}}
 </style>
 </head>
 <body>
@@ -698,13 +733,13 @@ function vOggi(){
  const max=Math.max(1,...byStage.map(x=>x.v));const won=byStage[3],lost=byStage[4];
  const rate=won.n+lost.n?Math.round(won.n/(won.n+lost.n)*100):null;
  const HI=(p,c)=>`<i><svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i>`;
- return`<section class="hero">${sceneSvg('hr')}<div class="hh"><div><h1>${hello}</h1><p>${esc(longDay(t))} · ${n?`${n} ${n===1?'cosa':'cose'} da fare oggi`:'niente in scadenza oggi'}</p>
+ return`<section class="hero">${sceneSvg('hr')}<div class="leds" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="ring"></span></div><div class="hh"><div><h1>${hello}</h1><p>${esc(longDay(t))} · ${n?`${n} ${n===1?'cosa':'cose'} da fare oggi`:'niente in scadenza oggi'}</p>
  <div class="hact" style="margin-top:16px"><button class="hb" data-a="newAct">+ Attività</button><button class="hb ghost" data-a="newClient">+ Cliente</button>${WX?'':wxChip()}</div></div></div>${WX?`<button class="htemp" data-a="wxCity" style="background:none;border:0;cursor:pointer"><b>${WX.t}°</b><span>${esc(WX.phrase)}${PREFS.meteo?' · '+esc(PREFS.meteo.nome):''}</span></button>`:''}
  <div class="hk">
-  <button class="ht" style="--ib:#fdecec" data-a="agf" data-f="late">${HI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','#e5484d')}<span><b>${late.length}</b>In ritardo</span></button>
-  <button class="ht" style="--ib:#fff3e2" data-a="agf" data-f="today">${HI('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>','#e07a10')}<span><b>${today.length}</b>Da fare oggi</span></button>
-  <button class="ht" style="--ib:#ffeee9" data-go="clienti">${HI('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M19 8v6M16 11h6"/>','#ff6b4a')}<span><b>${nn.length}</b>Senza prossimo passo</span></button>
-  <button class="ht" style="--ib:#e7f6ee" data-go="trattative">${HI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','#1f9d55')}<span><b>${euro(pipe)}</b>Trattative aperte</span></button>
+  <button class="ht" style="--ib:#fdecec" data-a="agf" data-f="late">${late.length?'<em class="led red"></em>':''}${HI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','#e5484d')}<span><b>${late.length}</b>In ritardo</span></button>
+  <button class="ht" style="--ib:#fff3e2" data-a="agf" data-f="today">${today.length?'<em class="led amb"></em>':''}${HI('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>','#e07a10')}<span><b>${today.length}</b>Da fare oggi</span></button>
+  <button class="ht" style="--ib:#ffeee9" data-go="clienti">${nn.length?'<em class="led cor"></em>':''}${HI('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M19 8v6M16 11h6"/>','#ff6b4a')}<span><b>${nn.length}</b>Senza prossimo passo</span></button>
+  <button class="ht" style="--ib:#e7f6ee" data-go="trattative">${pipe?'<em class="led grn"></em>':''}${HI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','#1f9d55')}<span><b>${euro(pipe)}</b>Trattative aperte</span></button>
  </div></section>
  <div class="grid2"><div>
   <section class="card"><div class="ch"><h2>Da fare</h2><button class="btn sm" data-a="newAct">+ Attività</button></div>
@@ -1374,6 +1409,12 @@ async function webStart(){if(!sb){document.body.innerHTML='<p style="padding:40p
  const {data}=await sb.auth.getSession();if(RECOVERY&&data.session){authMode='newpw';paintAuth();return}
  if(data.session)await afterLogin(data.session,inSession());else paintAuth()}
 
+
+/* ---------- aggiornamenti ---------- */
+const BUILD='2026-12-02c';
+try{if(/^\?u=\d+$/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+function checkUpdate(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!document.getElementById('upd')){const d=document.createElement('div');d.id='upd';d.innerHTML='<span>Nuova versione di Nexora</span><button type="button">Aggiorna</button>';d.querySelector('button').onclick=()=>location.replace(location.pathname+'?u='+Date.now()+location.hash);document.body.appendChild(d)}}).catch(()=>{})}
+setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 /* ---------- render ---------- */
 const route=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)&&(h!=='admin'||OWNER)?h:'oggi'};
 function render(){const r=route();
